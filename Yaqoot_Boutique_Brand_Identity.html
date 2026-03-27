@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ياقوت بوتيك — Yaqoot Boutique · Brand Identity System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c1:#8B0000;   /* deep crimson – primary */
+  --c2:#A50000;   /* vivid maroon */
+  --c3:#600000;   /* dark blood */
+  --c4:#1C1C1E;   /* near-black */
+  --c5:#2C2C2E;   /* dark charcoal */
+  --c6:#F7F4F0;   /* warm ivory */
+  --c7:#EDE8E0;   /* parchment */
+  --c8:#C5A96A;   /* warm gold */
+  --c9:#7C7C7C;   /* mid grey */
+  --c10:#FFFFFF;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost','DM Sans',system-ui,sans-serif;
+  --transition: all .6s cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--c6);color:var(--c4);font-size:14px;line-height:1.65;font-weight:300}
+
+/* ── TYPE ───────────────────────── */
+.s{font-family:var(--serif)}
+.label{font-size:10px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--c9)}
+.label-light{font-size:10px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.ar{font-family:'Scheherazade New','Amiri',var(--serif);letter-spacing:0;direction:rtl}
+
+/* ── UTILS ──────────────────────── */
+.page{padding:80px 64px;position:relative}
+.page-narrow{padding:80px 64px;max-width:1320px;margin:0 auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.flex{display:flex;align-items:center}
+.flex-b{display:flex;align-items:center;justify-content:space-between}
+hr.rule{border:none;border-top:1px solid rgba(0,0,0,.08);margin:60px 0}
+hr.rule-w{border:none;border-top:1px solid rgba(255,255,255,.1);margin:60px 0}
+
+/* ── LOGO SVG ────────────────────── */
+/* Faithful recreation of the uploaded mark */
+
+/* ── COVER ──────────────────────── */
+#cover{min-height:100vh;background:var(--c4);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.cover-l{padding:80px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid rgba(255,255,255,.06)}
+.cover-r{background:var(--c1);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.cover-r::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, rgba(165,0,0,.5) 0%, transparent 70%)}
+.cover-r::after{content:'';position:absolute;bottom:-60px;right:-60px;width:300px;height:300px;border:1px solid rgba(255,255,255,.06);border-radius:50%}
+.cover-mark{width:200px;height:200px;z-index:1;position:relative;filter:drop-shadow(0 32px 64px rgba(0,0,0,.5))}
+.cover-eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.cover-title{font-family:var(--serif);font-size:54px;line-height:1.0;color:#fff;font-weight:300;margin-top:24px}
+.cover-title em{color:var(--c8);font-style:italic}
+.cover-title-ar{font-family:var(--serif);font-size:28px;color:rgba(255,255,255,.45);margin-top:10px;direction:rtl;text-align:right;font-weight:300}
+.cover-desc{font-size:12px;color:rgba(255,255,255,.4);line-height:1.75;max-width:340px;margin-top:24px;letter-spacing:.03em}
+.cover-toc{display:flex;flex-direction:column;gap:10px}
+.cover-toc-item{display:flex;align-items:center;gap:14px;font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.06em}
+.cover-toc-item span{display:block;width:20px;height:1px;background:rgba(255,255,255,.15)}
+.cover-footer{font-size:10px;color:rgba(255,255,255,.2);letter-spacing:.1em}
+
+/* ── SECTION HEADER ─────────────── */
+.sec-hdr{margin-bottom:56px}
+.sec-hdr h2{font-family:var(--serif);font-size:46px;font-weight:300;line-height:1.05;margin-top:10px}
+.sec-hdr p{font-size:13px;color:var(--c9);max-width:520px;margin-top:14px;line-height:1.75}
+.sec-num{font-family:var(--serif);font-size:90px;font-weight:300;color:rgba(0,0,0,.04);position:absolute;top:-20px;left:-10px;line-height:1;pointer-events:none}
+
+/* ── LOGO CARDS ──────────────────── */
+.logo-card{border:1px solid rgba(0,0,0,.08);display:flex;flex-direction:column;overflow:hidden;transition:var(--transition)}
+.logo-card:hover{box-shadow:0 16px 48px rgba(0,0,0,.1)}
+.logo-canvas{height:240px;display:flex;align-items:center;justify-content:center;padding:48px}
+.logo-meta{padding:20px 24px;border-top:1px solid rgba(0,0,0,.06)}
+.logo-meta .label{margin-bottom:6px}
+.logo-meta p{font-size:11.5px;color:var(--c9);line-height:1.65}
+
+/* Wordmark component */
+.wm{display:flex;flex-direction:column;align-items:center;gap:14px}
+.wm-text-en{font-family:var(--serif);font-size:22px;letter-spacing:.18em;font-weight:400;line-height:1}
+.wm-text-ar{font-family:var(--serif);font-size:20px;direction:rtl;letter-spacing:.02em;font-weight:400;line-height:1}
+.wm-rule{width:40px;height:1px}
+.wm-tag{font-family:var(--sans);font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:400}
+
+/* ── TYPOGRAPHY ──────────────────── */
+.type-hero{font-family:var(--serif);font-size:90px;font-weight:300;line-height:.9;color:var(--c1)}
+.type-hero-ghost{font-family:var(--serif);font-size:90px;font-weight:300;line-height:.9;color:rgba(0,0,0,.06);font-style:italic}
+.scale-item{display:flex;align-items:baseline;gap:24px;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.scale-label{width:120px;flex-shrink:0;font-size:10px;letter-spacing:.14em;color:var(--c9);text-transform:uppercase}
+
+/* ── SWATCHES ────────────────────── */
+.swatch-strip{display:grid;grid-template-columns:repeat(8,1fr);height:80px}
+.swatch{position:relative;cursor:pointer;transition:.3s}
+.swatch:hover{transform:scaleY(1.15);z-index:2;transform-origin:bottom}
+.palette-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+.pal-item{}
+.pal-block{height:100px;width:100%;margin-bottom:12px}
+.pal-name{font-size:11px;font-weight:500;color:var(--c4);margin-bottom:3px}
+.pal-hex{font-family:monospace;font-size:10px;color:var(--c9)}
+.pal-use{font-size:10.5px;color:var(--c9);margin-top:4px;line-height:1.5}
+
+/* ── BUSINESS CARD ───────────────── */
+.card-3d-wrap{perspective:1200px}
+.bcard{width:380px;height:215px;position:relative;flex-shrink:0;box-shadow:0 32px 80px rgba(0,0,0,.2);transition:transform .5s ease}
+.bcard:hover{transform:rotateY(-6deg) rotateX(3deg)}
+.bc-front{background:var(--c4);height:100%;padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between}
+.bc-back{background:var(--c1);height:100%;padding:28px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;overflow:hidden}
+.bc-back::before{content:'';position:absolute;top:-40px;left:-40px;width:180px;height:180px;border:1px solid rgba(255,255,255,.08);border-radius:50%}
+.bc-back::after{content:'';position:absolute;bottom:-20px;right:-20px;width:120px;height:120px;border:1px solid rgba(255,255,255,.08);border-radius:50%}
+.bc-name{font-family:var(--serif);font-size:18px;color:#fff;letter-spacing:.04em}
+.bc-title{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--c8);margin-top:3px}
+.bc-contact{font-size:9.5px;color:rgba(255,255,255,.4);line-height:1.85;letter-spacing:.03em}
+.bc-logo-row{display:flex;align-items:center;gap:10px}
+.bc-brand{font-family:var(--serif);font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.7)}
+.bc-back-domain{font-family:var(--serif);font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.4);z-index:1}
+.bc-accent{width:28px;height:1px;background:rgba(255,255,255,.25);z-index:1}
+
+/* ── LETTERHEAD ──────────────────── */
+.lh{background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.1);max-width:500px}
+.lh-top{height:6px;background:var(--c1)}
+.lh-head{padding:24px 36px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,.06)}
+.lh-body{padding:32px 36px;font-size:11.5px;line-height:1.8;color:#444}
+.lh-body h3{font-family:var(--serif);font-size:20px;color:var(--c4);margin-bottom:14px;font-weight:400}
+.lh-foot{padding:16px 36px;border-top:1px solid rgba(0,0,0,.06);display:flex;justify-content:space-between;font-size:9.5px;color:var(--c9);letter-spacing:.04em}
+
+/* ── BAG ─────────────────────────── */
+.bag-scene{padding:60px;background:linear-gradient(155deg,#ece9e3 0%,#d9d4cc 100%);position:relative;display:flex;align-items:flex-end;justify-content:center;gap:24px}
+.bag{position:relative}
+.bag-body{background:var(--c1);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:10px 20px 50px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+.bag-body::before{content:'';position:absolute;top:0;left:0;right:0;height:14px;background:var(--c3)}
+.bag-handle{position:absolute;border:2.5px solid var(--c3);border-bottom:none}
+.bag-content{display:flex;flex-direction:column;align-items:center;gap:8px;z-index:1;margin-top:10px}
+.bag-en{font-family:var(--serif);font-size:16px;color:rgba(247,244,240,.85);letter-spacing:.16em}
+.bag-ar{font-family:var(--serif);font-size:14px;color:rgba(247,244,240,.55);letter-spacing:.02em;direction:rtl}
+
+/* ── WEB ─────────────────────────── */
+.browser{border-radius:8px 8px 0 0;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.25)}
+.br-bar{height:38px;background:#252525;display:flex;align-items:center;padding:0 16px;gap:8px}
+.br-dot{width:11px;height:11px;border-radius:50%}
+.br-url{flex:1;margin:0 14px;background:#1a1a1a;border-radius:4px;height:22px;display:flex;align-items:center;padding:0 12px}
+.br-url span{font-size:9px;color:#555;letter-spacing:.04em}
+.web-nav{background:var(--c4);padding:0 40px;height:48px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)}
+.web-nav-brand{font-family:var(--serif);font-size:14px;color:#fff;letter-spacing:.1em}
+.nav-links{display:flex;gap:28px}
+.nav-link{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.4);cursor:pointer}
+.web-hero{background:var(--c4);display:grid;grid-template-columns:1fr 1fr;min-height:280px}
+.hero-left{padding:40px;display:flex;flex-direction:column;justify-content:center}
+.hero-kicker{font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--c8);margin-bottom:14px}
+.hero-h1{font-family:var(--serif);font-size:42px;line-height:1.05;color:#fff;font-weight:300}
+.hero-h1 em{color:var(--c8);font-style:italic}
+.hero-h1-ar{font-family:var(--serif);font-size:20px;color:rgba(255,255,255,.3);direction:rtl;text-align:right;margin-top:8px;font-weight:300}
+.hero-sub{font-size:11px;color:rgba(255,255,255,.4);line-height:1.75;margin:14px 0}
+.btn-p{background:var(--c1);color:#fff;padding:10px 24px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;border:none;cursor:pointer;font-family:var(--sans);font-weight:400}
+.btn-g{background:transparent;color:rgba(255,255,255,.5);padding:10px 22px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(255,255,255,.15);cursor:pointer;font-family:var(--sans)}
+.hero-right{background:var(--c1);display:flex;align-items:center;justify-content:center;padding:32px;gap:16px;position:relative;overflow:hidden}
+.hero-right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 40% 50%,rgba(165,0,0,.4) 0%,transparent 70%)}
+.prod-card{background:rgba(0,0,0,.25);width:140px;flex-shrink:0;border:1px solid rgba(255,255,255,.07);z-index:1}
+.pc-img{height:140px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.2)}
+.pc-info{padding:10px 12px}
+.pc-name{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.pc-price{font-family:var(--serif);font-size:15px;color:var(--c8);margin-top:3px}
+.web-strips{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.05)}
+.web-strip{padding:18px 24px;border-right:1px solid rgba(255,255,255,.05)}
+.ws-n{font-family:var(--serif);font-size:26px;color:var(--c1)}
+.ws-t{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-top:3px}
+
+/* ── SOCIAL GRID ─────────────────── */
+.soc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sc{aspect-ratio:1;overflow:hidden;position:relative;cursor:pointer}
+.sc::after{content:'';position:absolute;inset:0;opacity:0;background:rgba(0,0,0,.15);transition:.3s}
+.sc:hover::after{opacity:1}
+.sc-in{padding:22px;height:100%;display:flex;flex-direction:column}
+.sc-in-c{padding:22px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.sc-tag{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.sc-title{font-family:var(--serif);font-size:20px;color:#fff;font-weight:300;line-height:1.2;margin-top:auto}
+.sc-title em{color:var(--c8)}
+.sc-title-ar{font-family:var(--serif);font-size:18px;color:rgba(255,255,255,.7);direction:rtl;margin-top:6px}
+.sc-rule{width:24px;height:1px;background:var(--c8);margin:10px 0}
+.sc-sub{font-size:9px;color:rgba(255,255,255,.35);letter-spacing:.06em}
+.sc-handle{font-size:8.5px;color:rgba(255,255,255,.25);letter-spacing:.08em;margin-top:auto}
+.sc-big{font-family:var(--serif);font-size:52px;color:#fff;line-height:.9;font-weight:300;font-style:italic}
+.sc-big-ar{font-family:var(--serif);font-size:28px;color:rgba(255,255,255,.4);direction:rtl}
+
+/* ── SCREENS ─────────────────────── */
+.laptop-frame{background:#1c1c1e;border-radius:12px;padding:14px;box-shadow:0 40px 100px rgba(0,0,0,.4)}
+.laptop-screen{border-radius:4px;overflow:hidden}
+.phone-f{width:148px;background:#111;border-radius:28px;padding:10px;box-shadow:0 24px 64px rgba(0,0,0,.5)}
+.phone-notch{width:48px;height:8px;background:#1a1a1a;border-radius:4px;margin:0 auto 8px}
+.phone-s{border-radius:18px;overflow:hidden}
+
+/* ── MOODBOARDS ──────────────────── */
+.mb-card{overflow:hidden;background:var(--c10);box-shadow:0 24px 64px rgba(0,0,0,.1);transition:var(--transition)}
+.mb-card:hover{transform:translateY(-6px);box-shadow:0 40px 80px rgba(0,0,0,.15)}
+.mb-hero{height:280px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:28px}
+.mb-body{padding:28px}
+.mb-tag{display:inline-block;padding:4px 12px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px}
+.mb-title{font-family:var(--serif);font-size:28px;font-weight:300;line-height:1.15;margin-bottom:12px}
+.mb-desc{font-size:12px;color:var(--c9);line-height:1.75;margin-bottom:20px}
+.mb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.mb-chip{padding:4px 12px;border:1px solid rgba(0,0,0,.1);font-size:10px;letter-spacing:.06em;color:var(--c9)}
+.mb-palette{display:flex;height:28px}
+.mb-palette div{flex:1}
+.mb-audience{font-size:11px;color:var(--c9);line-height:1.65;padding:16px;background:rgba(0,0,0,.03);margin-top:16px;border-left:2px solid}
+
+/* ── COLOUR STRATEGY ─────────────── */
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.cs-reason{padding:24px;border-left:3px solid var(--c1);margin-bottom:20px}
+.cs-reason h4{font-family:var(--serif);font-size:18px;font-weight:400;margin-bottom:6px}
+.cs-reason p{font-size:12px;color:var(--c9);line-height:1.7}
+
+/* ── VALUES ──────────────────────── */
+.val-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid rgba(255,255,255,.08)}
+.val-item{padding:40px 32px;border-right:1px solid rgba(255,255,255,.08)}
+.val-item:last-child{border-right:none}
+.val-n{font-family:var(--serif);font-size:11px;color:rgba(255,255,255,.2);margin-bottom:28px}
+.val-t{font-family:var(--serif);font-size:24px;color:#fff;font-weight:300;margin-bottom:10px}
+.val-t-ar{font-family:var(--serif);font-size:18px;color:rgba(255,255,255,.35);direction:rtl;margin-bottom:10px}
+.val-d{font-size:11.5px;color:rgba(255,255,255,.45);line-height:1.7}
+
+/* ── SCROLL REVEAL ───────────────── */
+.r{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.r.in{opacity:1;transform:none}
+.r1{transition-delay:.1s}.r2{transition-delay:.18s}.r3{transition-delay:.26s}.r4{transition-delay:.34s}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ COVER ══════════════════════════════════════════════ -->
+<section id="cover">
+  <div class="cover-l">
+    <div>
+      <div class="cover-eyebrow">Brand Identity System · دليل الهوية البصرية · 2025</div>
+      <h1 class="cover-title" style="margin-top:48px">
+        Yaqoot<br><em>Boutique</em>
+      </h1>
+      <div class="cover-title-ar">ياقوت بوتيك</div>
+      <p class="cover-desc">A complete luxury brand identity for a premier men's suits & accessories destination — designed to command attention and inspire confidence.</p>
+    </div>
+    <div>
+      <div class="cover-toc">
+        <div class="cover-toc-item"><span></span>01 — Logo System & Variations</div>
+        <div class="cover-toc-item"><span></span>02 — Typography</div>
+        <div class="cover-toc-item"><span></span>03 — Colour Palette & Strategy</div>
+        <div class="cover-toc-item"><span></span>04 — Brand Mockups</div>
+        <div class="cover-toc-item"><span></span>05 — Digital Presence</div>
+        <div class="cover-toc-item"><span></span>06 — Moodboard Directions</div>
+        <div class="cover-toc-item"><span></span>07 — Brand Values</div>
+      </div>
+      <p class="cover-footer" style="margin-top:40px">Confidential Document · All Rights Reserved · yaqootboutique.com</p>
+    </div>
+  </div>
+  <div class="cover-r">
+    <!-- Faithful logo mark recreation -->
+    <svg class="cover-mark" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Centre downward triangle -->
+      <polygon points="100,52 138,118 62,118" fill="#F7F4F0" opacity="0.92"/>
+      <!-- Left diamond/chevron -->
+      <polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0" opacity="0.70"/>
+      <!-- Right slash parallelogram -->
+      <polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0" opacity="0.55"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════ 01 LOGO SYSTEM ════════════════════════════════════ -->
+<section style="background:var(--c6);padding:80px 64px">
+  <div style="max-width:1320px;margin:0 auto">
+    <div class="sec-hdr r">
+      <div class="label">01 — Logo System</div>
+      <h2>Logo Variations</h2>
+      <p>The Yaqoot mark — three geometric forms in harmony — represents precision, strength, and unity. Each variation is engineered for a specific surface and context.</p>
+    </div>
+
+    <!-- Grid 2x2 logo cards -->
+    <div class="grid2" style="margin-bottom:24px">
+
+      <!-- Primary on white -->
+      <div class="logo-card r r1">
+        <div class="logo-canvas" style="background:#fff">
+          <div class="wm">
+            <svg width="64" height="64" viewBox="0 0 200 200" fill="none">
+              <polygon points="100,52 138,118 62,118" fill="#8B0000"/>
+              <polygon points="48,82 70,110 48,140 26,112" fill="#8B0000" opacity=".65"/>
+              <polygon points="124,90 152,90 164,148 136,148" fill="#8B0000" opacity=".8"/>
+            </svg>
+            <div class="wm-rule" style="background:rgba(139,0,0,.25)"></div>
+            <div class="wm-text-en" style="color:#1C1C1E;letter-spacing:.2em">YAQOOT BOUTIQUE</div>
+            <div class="wm-text-ar" style="color:#1C1C1E">ياقوت بوتيك</div>
+            <div class="wm-tag" style="color:var(--c9)">Men's Suits &amp; Accessories · دبي</div>
+          </div>
+        </div>
+        <div class="logo-meta">
+          <div class="label">Primary — White Background</div>
+          <p>Preferred version for all light surfaces, packaging, print, and digital. Minimum width: 160px.</p>
+        </div>
+      </div>
+
+      <!-- Dark background -->
+      <div class="logo-card r r2">
+        <div class="logo-canvas" style="background:#1C1C1E">
+          <div class="wm">
+            <svg width="64" height="64" viewBox="0 0 200 200" fill="none">
+              <polygon points="100,52 138,118 62,118" fill="#F7F4F0" opacity=".92"/>
+              <polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0" opacity=".55"/>
+              <polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0" opacity=".75"/>
+            </svg>
+            <div class="wm-rule" style="background:rgba(247,244,240,.2)"></div>
+            <div class="wm-text-en" style="color:#F7F4F0;letter-spacing:.2em">YAQOOT BOUTIQUE</div>
+            <div class="wm-text-ar" style="color:rgba(247,244,240,.65)">ياقوت بوتيك</div>
+            <div class="wm-tag" style="color:rgba(247,244,240,.3)">Men's Suits &amp; Accessories · دبي</div>
+          </div>
+        </div>
+        <div class="logo-meta">
+          <div class="label">Reversed — Dark Background</div>
+          <p>Use on navy, charcoal, or photographic backgrounds. Never alter the ivory tones.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <!-- Mono maroon -->
+      <div class="logo-card r r1">
+        <div class="logo-canvas" style="background:var(--c6)">
+          <div class="wm">
+            <svg width="52" height="52" viewBox="0 0 200 200" fill="none">
+              <polygon points="100,52 138,118 62,118" fill="#8B0000"/>
+              <polygon points="48,82 70,110 48,140 26,112" fill="#8B0000" opacity=".45"/>
+              <polygon points="124,90 152,90 164,148 136,148" fill="#8B0000" opacity=".65"/>
+            </svg>
+            <div class="wm-rule" style="background:rgba(139,0,0,.2)"></div>
+            <div class="wm-text-en" style="color:var(--c1);font-size:17px;letter-spacing:.18em">YAQOOT BOUTIQUE</div>
+            <div class="wm-text-ar" style="color:var(--c1);font-size:16px">ياقوت بوتيك</div>
+          </div>
+        </div>
+        <div class="logo-meta">
+          <div class="label">Monochrome — Crimson</div>
+          <p>Single colour. Embossing, engraving, stamp, foil, or single-ink print.</p>
+        </div>
+      </div>
+
+      <!-- Gold on black -->
+      <div class="logo-card r r2">
+        <div class="logo-canvas" style="background:#111">
+          <div class="wm">
+            <svg width="52" height="52" viewBox="0 0 200 200" fill="none">
+              <polygon points="100,52 138,118 62,118" fill="#C5A96A"/>
+              <polygon points="48,82 70,110 48,140 26,112" fill="#C5A96A" opacity=".5"/>
+              <polygon points="124,90 152,90 164,148 136,148" fill="#C5A96A" opacity=".7"/>
+            </svg>
+            <div class="wm-rule" style="background:rgba(197,169,106,.25)"></div>
+            <div class="wm-text-en" style="color:#C5A96A;font-size:17px;letter-spacing:.18em">YAQOOT BOUTIQUE</div>
+            <div class="wm-text-ar" style="color:rgba(197,169,106,.55);font-size:16px">ياقوت بوتيك</div>
+          </div>
+        </div>
+        <div class="logo-meta">
+          <div class="label">Premium Gold Edition</div>
+          <p>VIP boxes, gift cards, invitations, premium packaging, event collateral.</p>
+        </div>
+      </div>
+
+      <!-- Icon only maroon bg -->
+      <div class="logo-card r r3">
+        <div class="logo-canvas" style="background:var(--c1)">
+          <svg width="80" height="80" viewBox="0 0 200 200" fill="none">
+            <polygon points="100,52 138,118 62,118" fill="#F7F4F0" opacity=".92"/>
+            <polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0" opacity=".6"/>
+            <polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0" opacity=".75"/>
+          </svg>
+        </div>
+        <div class="logo-meta">
+          <div class="label">Icon Only — Symbol Mark</div>
+          <p>Social avatar, app icon, favicon, pattern element. Minimum 24px square.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bilingual horizontal lock-up -->
+    <div style="margin-top:40px;border:1px solid rgba(0,0,0,.08);padding:40px;background:#fff" class="r">
+      <div class="label" style="margin-bottom:24px">Bilingual Horizontal Lock-up · الشعار الأفقي ثنائي اللغة</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:32px">
+        <!-- EN left -->
+        <div style="display:flex;align-items:center;gap:20px">
+          <svg width="44" height="44" viewBox="0 0 200 200" fill="none">
+            <polygon points="100,52 138,118 62,118" fill="#8B0000"/>
+            <polygon points="48,82 70,110 48,140 26,112" fill="#8B0000" opacity=".5"/>
+            <polygon points="124,90 152,90 164,148 136,148" fill="#8B0000" opacity=".7"/>
+          </svg>
+          <div style="width:1px;height:40px;background:rgba(0,0,0,.1)"></div>
+          <div>
+            <div style="font-family:var(--serif);font-size:22px;letter-spacing:.16em;color:#1C1C1E">YAQOOT BOUTIQUE</div>
+            <div style="font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--c9);margin-top:3px">Men's Suits &amp; Accessories</div>
+          </div>
+        </div>
+        <!-- Divider -->
+        <div style="width:1px;height:50px;background:rgba(0,0,0,.08)"></div>
+        <!-- AR right -->
+        <div style="display:flex;align-items:center;gap:20px;flex-direction:row-reverse">
+          <svg width="44" height="44" viewBox="0 0 200 200" fill="none">
+            <polygon points="100,52 138,118 62,118" fill="#8B0000"/>
+            <polygon points="48,82 70,110 48,140 26,112" fill="#8B0000" opacity=".5"/>
+            <polygon points="124,90 152,90 164,148 136,148" fill="#8B0000" opacity=".7"/>
+          </svg>
+          <div style="width:1px;height:40px;background:rgba(0,0,0,.1)"></div>
+          <div style="text-align:right;direction:rtl">
+            <div style="font-family:var(--serif);font-size:24px;color:#1C1C1E;letter-spacing:.02em">ياقوت بوتيك</div>
+            <div style="font-size:8.5px;letter-spacing:.06em;color:var(--c9);margin-top:3px">بدل وإكسسوارات رجالية</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 02 TYPOGRAPHY ════════════════════════════════════ -->
+<section style="background:#fff;padding:80px 64px">
+  <div style="max-width:1320px;margin:0 auto">
+    <div class="sec-hdr r">
+      <div class="label">02 — Typography</div>
+      <h2>Type System</h2>
+      <p>Two typefaces embody the brand: Cormorant Garamond brings centuries of elegance; Jost delivers precise modern clarity.</p>
+    </div>
+
+    <!-- Specimen -->
+    <div style="display:flex;align-items:baseline;gap:8px;overflow:hidden;margin-bottom:8px" class="r">
+      <div class="type-hero">Aa</div>
+      <div class="type-hero-ghost">Bb</div>
+    </div>
+
+    <div style="border:1px solid rgba(0,0,0,.06);padding:32px;margin-bottom:24px" class="r">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+        <div>
+          <div class="label" style="margin-bottom:10px">Primary Typeface</div>
+          <div style="font-family:var(--serif);font-size:32px;color:var(--c1)">Cormorant Garamond</div>
+          <div style="font-family:var(--serif);font-size:18px;color:var(--c9);margin-top:4px;font-style:italic">The Art of the Suit — فن البدلة</div>
+        </div>
+        <div style="text-align:right">
+          <div class="label">Usage</div>
+          <div style="font-size:12px;color:var(--c9);margin-top:6px;line-height:1.8">Headlines · Display type<br>Quote text · Brand name<br>Arabic headings</div>
+        </div>
+      </div>
+      <div style="font-family:var(--serif);font-size:16px;color:var(--c9);margin-top:24px;letter-spacing:.06em;border-top:1px solid rgba(0,0,0,.06);padding-top:20px">
+        A B C D E F G H I J K L M N O P Q R S T U V W X Y Z · 0123456789
+      </div>
+      <div style="font-family:var(--serif);font-size:16px;color:var(--c1);font-style:italic;margin-top:8px;letter-spacing:.06em">
+        A B C D E F G H I J K L M N O P Q R S T U V W X Y Z · Italic
+      </div>
+    </div>
+
+    <div style="border:1px solid rgba(0,0,0,.06);padding:32px;margin-bottom:48px" class="r">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+        <div>
+          <div class="label" style="margin-bottom:10px">Secondary Typeface</div>
+          <div style="font-family:var(--sans);font-size:28px;font-weight:200;color:var(--c4)">Jost</div>
+          <div style="font-family:var(--sans);font-size:16px;color:var(--c9);font-weight:300;margin-top:4px">Luxury. Precision. Identity.</div>
+        </div>
+        <div style="text-align:right">
+          <div class="label">Usage</div>
+          <div style="font-size:12px;color:var(--c9);margin-top:6px;line-height:1.8">Body text · UI labels<br>Navigation · Captions<br>Product descriptions</div>
+        </div>
+      </div>
+      <div style="font-family:var(--sans);font-size:15px;color:var(--c9);margin-top:24px;letter-spacing:.1em;border-top:1px solid rgba(0,0,0,.06);padding-top:20px;font-weight:300">
+        A B C D E F G H I J K L M N O P Q R S T U V W X Y Z · 0123456789
+      </div>
+    </div>
+
+    <!-- Type scale -->
+    <div class="r">
+      <div class="label" style="margin-bottom:24px">Type Scale · النظام الطباعي</div>
+      <div style="border-left:3px solid var(--c1);padding-left:32px">
+        <div class="scale-item"><span class="scale-label">Display / 60</span><span style="font-family:var(--serif);font-size:56px;font-weight:300;color:var(--c4);line-height:1">Refined Excellence</span></div>
+        <div class="scale-item"><span class="scale-label">Heading H1 / 40</span><span style="font-family:var(--serif);font-size:38px;font-weight:300;color:var(--c4)">Premium Collection</span></div>
+        <div class="scale-item"><span class="scale-label">Heading H2 / 28</span><span style="font-family:var(--serif);font-size:26px;font-weight:400;color:var(--c4)">Suit & Accessories</span></div>
+        <div class="scale-item"><span class="scale-label">Lead Text / 18</span><span style="font-family:var(--sans);font-size:17px;font-weight:300;color:var(--c4)">A bespoke experience crafted for the modern gentleman</span></div>
+        <div class="scale-item"><span class="scale-label">Body / 14</span><span style="font-family:var(--sans);font-size:13px;font-weight:300;color:var(--c9);line-height:1.7">Each piece in the Yaqoot Boutique collection is individually sourced and curated for the discerning professional across the GCC and beyond.</span></div>
+        <div class="scale-item" style="border-bottom:none"><span class="scale-label">Label / 10</span><span style="font-family:var(--sans);font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--c9)">NEW SEASON · DUBAI · 2025</span></div>
+      </div>
+    </div>
+
+    <!-- Pairing in context -->
+    <div style="background:var(--c4);padding:48px;margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:60px" class="r">
+      <div>
+        <div class="label-light" style="margin-bottom:20px">Font Pairing in Context</div>
+        <div style="font-family:var(--serif);font-size:34px;color:#fff;font-weight:300;line-height:1.2">The Suit That<br>Defines <em style="color:var(--c8)">Your Legacy</em></div>
+        <div style="font-family:var(--serif);font-size:20px;color:rgba(255,255,255,.35);margin-top:10px;direction:rtl;text-align:right">البدلة التي تُعرّف إرثك</div>
+        <div style="width:32px;height:1px;background:var(--c1);margin:20px 0"></div>
+        <p style="font-family:var(--sans);font-size:12px;color:rgba(255,255,255,.5);line-height:1.8;font-weight:300">Crafted from the finest Italian wools and Egyptian cottons, every Yaqoot suit is a testament to uncompromising precision and timeless elegance.</p>
+        <div style="font-family:var(--serif);font-size:18px;font-style:italic;color:var(--c8);margin-top:20px">"Dress how you want to be addressed."</div>
+      </div>
+      <div>
+        <div style="font-family:var(--serif);font-size:72px;color:var(--c1);font-weight:300;line-height:.9;font-style:italic;opacity:.6">01</div>
+        <div class="label-light" style="margin-top:20px">Spring · Summer 2025</div>
+        <div style="font-family:var(--serif);font-size:24px;color:#fff;font-weight:300;margin-top:8px">The Architecture<br>of Power</div>
+        <div style="width:24px;height:1px;background:var(--c8);margin:16px 0"></div>
+        <div style="font-size:11.5px;color:rgba(255,255,255,.4);line-height:1.75;font-weight:300">Slim profiles. Sharp shoulders. Fabrics that speak before you do.</div>
+        <div style="margin-top:28px;padding:14px 20px;background:var(--c1);display:inline-block">
+          <span style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#fff;font-weight:400">Explore Collection →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 03 COLOURS ════════════════════════════════════════ -->
+<section style="background:var(--c6);padding:80px 64px">
+  <div style="max-width:1320px;margin:0 auto">
+    <div class="sec-hdr r">
+      <div class="label">03 — Colour Strategy</div>
+      <h2>Brand Palette</h2>
+      <p>A palette engineered for authority, warmth, and luxury. Deep crimson commands; navy anchors; gold elevates.</p>
+    </div>
+
+    <!-- Swatch strip -->
+    <div class="swatch-strip r">
+      <div class="swatch" style="background:#8B0000"><div style="padding:14px 12px;position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.3)"><div style="color:#fff;font-size:10px;letter-spacing:.1em">Deep Crimson</div><div style="font-family:monospace;font-size:9px;color:rgba(255,255,255,.5);margin-top:2px">#8B0000</div></div></div>
+      <div class="swatch" style="background:#A50000"><div style="padding:14px 12px;position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.3)"><div style="color:#fff;font-size:10px;letter-spacing:.1em">Vivid Maroon</div><div style="font-family:monospace;font-size:9px;color:rgba(255,255,255,.5);margin-top:2px">#A50000</div></div></div>
+      <div class="swatch" style="background:#600000"><div style="padding:14px 12px;position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.3)"><div style="color:#fff;font-size:10px;letter-spacing:.1em">Dark Blood</div><div style="font-family:monospace;font-size:9px;color:rgba(255,255,255,.5);margin-top:2px">#600000</div></div></div>
+      <div class="swatch" style="background:#1C1C1E"><div style="padding:14px 12px;position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.3)"><div style="color:#fff;font-size:10px;letter-spacing:.1em">Jet Black</div><div style="font-family:monospace;font-size:9px;color:rgba(255,255,255,.5);margin-top:2px">#1C1C1E</div></div></div>
+      <div class="swatch" style="background:#2C2C2E"><div style="padding:14px 12px;position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.3)"><div style="color:#fff;font-size:10px;letter-spacing:.1em">Charcoal</div><div style="font-family:monospace;font-size:9px;color:rgba(255,255,255,.5);margin-top:2px">#2C2C2E</div></div></div>
+      <div class="swatch" style="background:#C5A96A"><div style="padding:14px 12px;position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.3)"><div style="color:#fff;font-size:10px;letter-spacing:.1em">Warm Gold</div><div style="font-family:monospace;font-size:9px;color:rgba(255,255,255,.5);margin-top:2px">#C5A96A</div></div></div>
+      <div class="swatch" style="background:#F7F4F0;border:1px solid rgba(0,0,0,.08)"><div style="padding:14px 12px;position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.05)"><div style="color:#555;font-size:10px;letter-spacing:.1em">Warm Ivory</div><div style="font-family:monospace;font-size:9px;color:#888;margin-top:2px">#F7F4F0</div></div></div>
+      <div class="swatch" style="background:#EDE8E0;border:1px solid rgba(0,0,0,.06)"><div style="padding:14px 12px;position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.05)"><div style="color:#555;font-size:10px;letter-spacing:.1em">Parchment</div><div style="font-family:monospace;font-size:9px;color:#888;margin-top:2px">#EDE8E0</div></div></div>
+    </div>
+
+    <!-- Detailed palette -->
+    <div class="palette-grid r">
+      <div class="pal-item">
+        <div class="pal-block" style="background:#8B0000"></div>
+        <div class="pal-name">Deep Crimson</div>
+        <div class="pal-hex">#8B0000 · RGB 139,0,0</div>
+        <div class="pal-use">Primary brand colour. Logo mark, CTAs, key headlines, accents.</div>
+      </div>
+      <div class="pal-item">
+        <div class="pal-block" style="background:#1C1C1E"></div>
+        <div class="pal-name">Jet Black</div>
+        <div class="pal-hex">#1C1C1E · RGB 28,28,30</div>
+        <div class="pal-use">Main backgrounds, text, sophisticated surfaces.</div>
+      </div>
+      <div class="pal-item">
+        <div class="pal-block" style="background:#C5A96A"></div>
+        <div class="pal-name">Warm Gold</div>
+        <div class="pal-hex">#C5A96A · RGB 197,169,106</div>
+        <div class="pal-use">Luxury accent. Premium labels, foil print, pricing, VIP tier.</div>
+      </div>
+      <div class="pal-item">
+        <div class="pal-block" style="background:#F7F4F0;border:1px solid rgba(0,0,0,.08)"></div>
+        <div class="pal-name">Warm Ivory</div>
+        <div class="pal-hex">#F7F4F0 · RGB 247,244,240</div>
+        <div class="pal-use">Canvas, backgrounds, reversed text, packaging interior.</div>
+      </div>
+    </div>
+
+    <!-- Colour strategy reasoning -->
+    <div class="cs-grid r" style="margin-top:56px">
+      <div>
+        <div class="label" style="margin-bottom:24px">Why These Colours · سبب اختيار هذه الألوان</div>
+        <div class="cs-reason">
+          <h4 style="color:var(--c1)">Deep Crimson — القرمزي العميق</h4>
+          <p>Crimson carries centuries of associations with royalty, power, and prestige — from imperial robes to luxury house crest seals. For men's fashion in the GCC, it resonates with boldness and heritage without cultural conflict. It triggers confidence and distinction — exactly how a Yaqoot client should feel.</p>
+        </div>
+        <div class="cs-reason" style="border-color:var(--c4)">
+          <h4>Jet Black & Charcoal — الأسود الراقي</h4>
+          <p>Black is the universal language of luxury menswear. It creates the strongest possible contrast with crimson and gold, lending authority to every surface it touches. Charcoal softens where needed, preserving sophistication without harshness.</p>
+        </div>
+        <div class="cs-reason" style="border-color:var(--c8)">
+          <h4 style="color:var(--c8)">Warm Gold — الذهب الدافئ</h4>
+          <p>Gold introduces warmth and exclusivity into the palette. It functions as a premium signal — used only on the highest-tier elements: price tags, VIP membership, foil embossing, and highlight text. Its warmth prevents the palette from feeling cold or clinical.</p>
+        </div>
+        <div class="cs-reason" style="border-color:rgba(0,0,0,.1)">
+          <h4>Warm Ivory — العاجي الدافئ</h4>
+          <p>Pure white can feel sterile in luxury contexts. Warm ivory introduces organic warmth, evoking the texture of quality paper stock and fine cotton — materials intrinsic to menswear craftsmanship. It breathes without disappearing.</p>
+        </div>
+      </div>
+      <div>
+        <!-- Gradient combos -->
+        <div class="label" style="margin-bottom:20px">Colour in Combination</div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="height:90px;background:linear-gradient(135deg,#8B0000 0%,#1C1C1E 100%);display:flex;align-items:flex-end;padding:14px">
+            <span style="font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.5)">Crimson → Jet · Primary Gradient</span>
+          </div>
+          <div style="height:90px;background:linear-gradient(135deg,#1C1C1E 0%,#600000 100%);display:flex;align-items:flex-end;padding:14px">
+            <span style="font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.5)">Jet → Blood · Dark Gradient</span>
+          </div>
+          <div style="height:90px;background:#8B0000;display:flex;align-items:flex-end;padding:14px">
+            <span style="font-family:var(--serif);font-size:22px;color:rgba(197,169,106,.85)">YAQOOT · ياقوت</span>
+          </div>
+          <div style="height:90px;background:#F7F4F0;border:1px solid rgba(0,0,0,.08);display:flex;align-items:flex-end;padding:14px">
+            <span style="font-family:var(--serif);font-size:22px;color:var(--c1)">YAQOOT · ياقوت</span>
+          </div>
+        </div>
+        <!-- Versatility across mediums -->
+        <div style="background:#1C1C1E;padding:24px;margin-top:24px">
+          <div class="label-light" style="margin-bottom:14px">Versatility Across Mediums</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:12px"><div style="width:8px;height:8px;background:var(--c1);border-radius:50%"></div><span style="font-size:11px;color:rgba(255,255,255,.55)">Print: CMYK 0/100/100/45 · Pantone 187 C</span></div>
+            <div style="display:flex;align-items:center;gap:12px"><div style="width:8px;height:8px;background:var(--c1);border-radius:50%"></div><span style="font-size:11px;color:rgba(255,255,255,.55)">Digital: HEX #8B0000 · RGB 139,0,0</span></div>
+            <div style="display:flex;align-items:center;gap:12px"><div style="width:8px;height:8px;background:var(--c8);border-radius:50%"></div><span style="font-size:11px;color:rgba(255,255,255,.55)">Gold: HEX #C5A96A · Metallic Pantone 872 C</span></div>
+            <div style="display:flex;align-items:center;gap:12px"><div style="width:8px;height:8px;background:var(--c4);border-radius:50%"></div><span style="font-size:11px;color:rgba(255,255,255,.55)">Black: HEX #1C1C1E · Rich Black CMYK</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 04 MOCKUPS ════════════════════════════════════════ -->
+<section style="background:#ECEAE5;padding:80px 64px">
+  <div style="max-width:1320px;margin:0 auto">
+    <div class="sec-hdr r">
+      <div class="label">04 — Brand Mockups</div>
+      <h2>Brand in Context</h2>
+      <p>The identity applied across every touchpoint, from the intimacy of a business card to the scale of a storefront window.</p>
+    </div>
+
+    <!-- BUSINESS CARDS -->
+    <div class="label r" style="margin-bottom:20px">Business Card — Front & Back</div>
+    <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start" class="r">
+      <!-- Front -->
+      <div class="card-3d-wrap">
+        <div class="bcard">
+          <div class="bc-front">
+            <div class="bc-logo-row">
+              <svg width="26" height="26" viewBox="0 0 200 200" fill="none">
+                <polygon points="100,52 138,118 62,118" fill="#F7F4F0" opacity=".9"/>
+                <polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0" opacity=".55"/>
+                <polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0" opacity=".75"/>
+              </svg>
+              <div>
+                <div class="bc-brand">YAQOOT BOUTIQUE</div>
+                <div style="font-family:var(--serif);font-size:10px;color:rgba(255,255,255,.3);direction:rtl;letter-spacing:.04em">ياقوت بوتيك</div>
+              </div>
+            </div>
+            <div>
+              <div class="bc-name">Ahmad Al-Rashidi</div>
+              <div class="bc-title">Senior Style Advisor · مستشار الأناقة</div>
+              <div class="bc-contact" style="margin-top:14px">
+                a.alrashidi@yaqootboutique.com<br>+971 50 XXX XXXX<br>Dubai Design District, UAE
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Back -->
+      <div class="card-3d-wrap">
+        <div class="bcard">
+          <div class="bc-back">
+            <div class="bc-accent"></div>
+            <svg width="56" height="56" viewBox="0 0 200 200" fill="none" style="z-index:1">
+              <polygon points="100,52 138,118 62,118" fill="rgba(247,244,240,.9)"/>
+              <polygon points="48,82 70,110 48,140 26,112" fill="rgba(247,244,240,.55)"/>
+              <polygon points="124,90 152,90 164,148 136,148" fill="rgba(247,244,240,.7)"/>
+            </svg>
+            <div style="font-family:var(--serif);font-size:13px;letter-spacing:.14em;color:rgba(247,244,240,.55);z-index:1">ياقوت بوتيك</div>
+            <div class="bc-back-domain">YAQOOTBOUTIQUE.COM</div>
+            <div class="bc-accent"></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding-bottom:8px">
+        <div style="font-family:var(--serif);font-size:14px;color:var(--c1);font-style:italic;line-height:1.6">600gsm cotton card<br>soft-touch + spot UV<br>crimson foil on mark</div>
+        <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
+          <div style="height:3px;width:140px;background:var(--c1);opacity:.9"></div>
+          <div style="height:3px;width:140px;background:var(--c4);opacity:.6;margin-left:6px"></div>
+          <div style="height:3px;width:140px;background:var(--c8);opacity:.4;margin-left:12px"></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <!-- LETTERHEAD + BAG -->
+    <div class="grid2 r">
+      <!-- Letterhead -->
+      <div>
+        <div class="label" style="margin-bottom:16px">Corporate Letterhead</div>
+        <div class="lh">
+          <div class="lh-top"></div>
+          <div class="lh-head">
+            <div style="display:flex;align-items:center;gap:12px">
+              <svg width="28" height="28" viewBox="0 0 200 200" fill="none">
+                <polygon points="100,52 138,118 62,118" fill="#8B0000"/>
+                <polygon points="48,82 70,110 48,140 26,112" fill="#8B0000" opacity=".5"/>
+                <polygon points="124,90 152,90 164,148 136,148" fill="#8B0000" opacity=".7"/>
+              </svg>
+              <div>
+                <div style="font-family:var(--serif);font-size:15px;color:var(--c4);letter-spacing:.1em">YAQOOT BOUTIQUE</div>
+                <div style="font-family:var(--serif);font-size:11px;color:var(--c9);direction:rtl;letter-spacing:.04em">ياقوت بوتيك</div>
+              </div>
+            </div>
+            <div style="text-align:right;font-size:9px;color:var(--c9);line-height:1.6;letter-spacing:.04em">
+              Dubai Design District<br>Unit 4B, Building 7<br>Dubai, UAE
+            </div>
+          </div>
+          <div class="lh-body">
+            <div style="font-size:10px;color:var(--c9);letter-spacing:.06em;margin-bottom:20px">24 March 2025 · الرابع والعشرون من مارس ٢٠٢٥</div>
+            <h3>Dear Esteemed Client,</h3>
+            <p>We are delighted to extend an exclusive invitation to the Yaqoot Boutique Spring 2025 private viewing, showcasing our latest curated collection of premium Italian suits and accessories.</p>
+            <p>This intimate gathering is reserved for our distinguished clientele and has been designed to offer a personalised styling consultation in an atmosphere of absolute privacy.</p>
+            <div style="margin-top:22px;font-family:var(--serif);font-size:15px;font-style:italic;color:var(--c1)">
+              With warm regards,<br><br>
+              Ahmad Al-Rashidi<br>
+              <span style="font-size:11px;font-style:normal;font-family:var(--sans);color:var(--c9);font-weight:300">Senior Style Advisor</span>
+            </div>
+          </div>
+          <div class="lh-foot">
+            <span>yaqootboutique.com · info@yaqootboutique.com</span>
+            <span>+971 4 XXX XXXX</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shopping bag -->
+      <div>
+        <div class="label" style="margin-bottom:16px">Luxury Shopping Bag</div>
+        <div class="bag-scene">
+          <!-- Main bag -->
+          <div class="bag" style="position:relative">
+            <div class="bag-handle" style="width:56px;height:36px;top:-36px;left:28px;border-color:var(--c3)"></div>
+            <div class="bag-handle" style="width:56px;height:36px;top:-36px;right:28px;border-color:var(--c3)"></div>
+            <div class="bag-body" style="width:180px;height:220px">
+              <div class="bag-content">
+                <svg width="52" height="52" viewBox="0 0 200 200" fill="none">
+                  <polygon points="100,52 138,118 62,118" fill="rgba(247,244,240,.88)"/>
+                  <polygon points="48,82 70,110 48,140 26,112" fill="rgba(247,244,240,.5)"/>
+                  <polygon points="124,90 152,90 164,148 136,148" fill="rgba(247,244,240,.68)"/>
+                </svg>
+                <div class="bag-en">YAQOOT</div>
+                <div class="bag-en" style="margin-top:-8px">BOUTIQUE</div>
+                <div class="bag-ar">ياقوت بوتيك</div>
+              </div>
+            </div>
+          </div>
+          <!-- Small bag -->
+          <div class="bag" style="position:relative;transform:scale(.62);transform-origin:bottom center;margin-left:-28px">
+            <div class="bag-handle" style="width:40px;height:28px;top:-28px;left:20px;border-color:#1C1C1E"></div>
+            <div class="bag-handle" style="width:40px;height:28px;top:-28px;right:20px;border-color:#1C1C1E"></div>
+            <div class="bag-body" style="width:140px;height:180px;background:#1C1C1E">
+              <div class="bag-body" style="position:absolute;top:0;left:0;right:0;height:12px;background:#111;box-shadow:none;border-radius:0"></div>
+              <div class="bag-content">
+                <svg width="36" height="36" viewBox="0 0 200 200" fill="none">
+                  <polygon points="100,52 138,118 62,118" fill="rgba(247,244,240,.85)"/>
+                  <polygon points="48,82 70,110 48,140 26,112" fill="rgba(247,244,240,.45)"/>
+                  <polygon points="124,90 152,90 164,148 136,148" fill="rgba(247,244,240,.65)"/>
+                </svg>
+                <div class="bag-en" style="font-size:13px;margin-top:8px">YAQOOT</div>
+                <div class="bag-ar" style="font-size:12px">ياقوت بوتيك</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <!-- WEBSITE PREVIEW -->
+    <div class="label r" style="margin-bottom:16px">Website Homepage Preview</div>
+    <div class="browser r">
+      <div class="br-bar">
+        <div class="br-dot" style="background:#FF5F57"></div>
+        <div class="br-dot" style="background:#FEBC2E"></div>
+        <div class="br-dot" style="background:#28C840"></div>
+        <div class="br-url"><span>yaqootboutique.com</span></div>
+      </div>
+      <div class="web-nav">
+        <div style="display:flex;align-items:center;gap:12px">
+          <svg width="20" height="20" viewBox="0 0 200 200" fill="none">
+            <polygon points="100,52 138,118 62,118" fill="#F7F4F0" opacity=".9"/>
+            <polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0" opacity=".55"/>
+            <polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0" opacity=".75"/>
+          </svg>
+          <div>
+            <div class="web-nav-brand">YAQOOT BOUTIQUE</div>
+            <div style="font-family:var(--serif);font-size:9px;color:rgba(255,255,255,.3);direction:rtl;letter-spacing:.04em;margin-top:1px">ياقوت بوتيك</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <span class="nav-link">Collection</span>
+          <span class="nav-link">Suits</span>
+          <span class="nav-link">Accessories</span>
+          <span class="nav-link">Lookbook</span>
+          <span class="nav-link">About</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center">
+          <span style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3)">العربية</span>
+          <div style="width:1px;height:14px;background:rgba(255,255,255,.15)"></div>
+          <span style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--c8)">AR</span>
+        </div>
+      </div>
+      <div class="web-hero">
+        <div class="hero-left">
+          <div class="hero-kicker">New Season · موسم جديد · SS 2025</div>
+          <div class="hero-h1">Dressed for<br>Every <em>Occasion</em></div>
+          <div class="hero-h1-ar">مُعدّ لكل مناسبة</div>
+          <div class="hero-sub">Premium Italian suits and accessories, curated for the modern Arab gentleman. Free delivery across GCC.</div>
+          <div style="display:flex;gap:12px;margin-top:4px">
+            <button class="btn-p">Shop Collection</button>
+            <button class="btn-g">View Lookbook</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="prod-card">
+            <div class="pc-img">
+              <svg width="36" height="36" viewBox="0 0 200 200" fill="none" opacity=".35"><polygon points="100,52 138,118 62,118" fill="#F7F4F0"/><polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0"/><polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0"/></svg>
+            </div>
+            <div class="pc-info"><div class="pc-name">Venezia Suit</div><div class="pc-price">AED 3,200</div></div>
+          </div>
+          <div class="prod-card" style="transform:translateY(20px)">
+            <div class="pc-img" style="background:rgba(0,0,0,.35)">
+              <svg width="36" height="36" viewBox="0 0 200 200" fill="none" opacity=".35"><polygon points="100,52 138,118 62,118" fill="#F7F4F0"/><polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0"/><polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0"/></svg>
+            </div>
+            <div class="pc-info"><div class="pc-name">Milano Slim</div><div class="pc-price">AED 2,850</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="web-strips" style="background:var(--c4)">
+        <div class="web-strip"><div class="ws-n">500+</div><div class="ws-t">Premium SKUs</div></div>
+        <div class="web-strip"><div class="ws-n">48hr</div><div class="ws-t">GCC Delivery</div></div>
+        <div class="web-strip"><div class="ws-n">7</div><div class="ws-t">GCC Countries</div></div>
+        <div class="web-strip" style="border-right:none"><div class="ws-n">10K+</div><div class="ws-t">Happy Clients</div></div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <!-- SOCIAL MEDIA -->
+    <div class="label r" style="margin-bottom:20px">Social Media Templates · قوالب وسائل التواصل</div>
+    <div class="soc-grid r">
+      <div class="sc" style="background:#1C1C1E">
+        <div class="sc-in">
+          <div class="sc-tag">New Arrival · وصل حديثاً</div>
+          <div>
+            <div class="sc-title">The Season's<br>Defining <em>Suit</em></div>
+            <div class="sc-title-ar">بدلة الموسم</div>
+            <div class="sc-rule"></div>
+            <div class="sc-sub">Yaqoot Boutique · SS 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="sc" style="background:#8B0000">
+        <div class="sc-in-c">
+          <svg width="56" height="56" viewBox="0 0 200 200" fill="none">
+            <polygon points="100,52 138,118 62,118" fill="rgba(247,244,240,.88)"/>
+            <polygon points="48,82 70,110 48,140 26,112" fill="rgba(247,244,240,.5)"/>
+            <polygon points="124,90 152,90 164,148 136,148" fill="rgba(247,244,240,.7)"/>
+          </svg>
+          <div style="width:28px;height:1px;background:rgba(247,244,240,.2);margin:14px auto"></div>
+          <div style="font-family:var(--serif);font-size:16px;color:rgba(247,244,240,.85);letter-spacing:.16em">YAQOOT BOUTIQUE</div>
+          <div style="font-family:var(--serif);font-size:14px;color:rgba(247,244,240,.4);direction:rtl;margin-top:4px;letter-spacing:.04em">ياقوت بوتيك · دبي</div>
+        </div>
+      </div>
+      <div class="sc" style="background:#0d0d0f">
+        <div class="sc-in">
+          <div class="sc-tag">Limited Collection</div>
+          <div style="margin-top:auto">
+            <div class="sc-big">"The<br>Power<br>Suit"</div>
+            <div style="font-family:var(--serif);font-size:18px;color:rgba(197,169,106,.5);direction:rtl;margin-top:6px">بدلة القوة</div>
+          </div>
+        </div>
+      </div>
+      <div class="sc" style="background:#600000">
+        <div class="sc-in">
+          <div class="sc-tag" style="display:flex;justify-content:space-between"><span>Editorial</span><span style="color:rgba(255,255,255,.2)">#yaqootboutique</span></div>
+          <div style="margin-top:auto">
+            <div style="font-family:var(--serif);font-size:30px;color:#fff;font-weight:300;line-height:1">The Perfect<br>Fit Awaits</div>
+            <div style="font-family:var(--serif);font-size:18px;color:rgba(255,255,255,.4);direction:rtl;margin-top:6px">المقاس المثالي بانتظارك</div>
+            <div style="width:20px;height:1px;background:var(--c8);margin:12px 0"></div>
+            <div style="font-size:9px;color:rgba(255,255,255,.35);letter-spacing:.08em">Free Alteration · تعديلات مجانية</div>
+          </div>
+        </div>
+      </div>
+      <div class="sc" style="background:#1C1C1E">
+        <div class="sc-in">
+          <div class="sc-tag">Quote</div>
+          <div style="margin-top:auto">
+            <div style="font-family:var(--serif);font-size:16px;color:rgba(197,169,106,.8);font-style:italic;line-height:1.5">"Dress for the life you want, not the life you have."</div>
+            <div style="font-size:8px;color:rgba(255,255,255,.25);margin-top:10px;letter-spacing:.08em">— Yaqoot Boutique Philosophy</div>
+          </div>
+          <div class="sc-handle">@yaqootboutique</div>
+        </div>
+      </div>
+      <div class="sc" style="background:#8B0000">
+        <div class="sc-in">
+          <div class="sc-tag">Grand Opening</div>
+          <div style="margin-top:auto">
+            <div style="font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c8)">Now Open</div>
+            <div style="font-family:var(--serif);font-size:26px;color:#fff;line-height:1.1;margin-top:6px">Dubai Design<br>District</div>
+            <div style="font-family:var(--serif);font-size:16px;color:rgba(255,255,255,.4);direction:rtl;margin-top:4px">حي دبي للتصميم</div>
+            <div style="font-size:9px;color:rgba(255,255,255,.3);margin-top:10px;letter-spacing:.06em">Unit 4B · Building 7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 05 SCREENS ════════════════════════════════════════ -->
+<section style="background:var(--c4);padding:80px 64px">
+  <div style="max-width:1320px;margin:0 auto">
+    <div class="sec-hdr r">
+      <div class="label-light">05 — Digital Presence</div>
+      <h2 style="color:#fff">Screen Mockups</h2>
+      <p style="color:rgba(255,255,255,.4)">The Yaqoot brand translates across all screen sizes — from the sweep of a widescreen to the intimacy of a palm.</p>
+    </div>
+
+    <div class="grid2 r" style="align-items:start">
+      <!-- Laptop -->
+      <div>
+        <div class="label-light" style="margin-bottom:16px">Desktop · Product Page</div>
+        <div class="laptop-frame">
+          <div class="laptop-screen">
+            <div style="background:var(--c4);height:36px;display:flex;align-items:center;padding:0 20px;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.05)">
+              <div style="display:flex;align-items:center;gap:8px">
+                <svg width="16" height="16" viewBox="0 0 200 200" fill="none"><polygon points="100,52 138,118 62,118" fill="#F7F4F0" opacity=".88"/><polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0" opacity=".5"/><polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0" opacity=".7"/></svg>
+                <span style="font-family:var(--serif);font-size:10px;color:rgba(255,255,255,.65);letter-spacing:.1em">YAQOOT BOUTIQUE</span>
+              </div>
+              <div style="display:flex;gap:16px">
+                <span style="font-size:8px;color:rgba(255,255,255,.25);letter-spacing:.1em">SUITS</span>
+                <span style="font-size:8px;color:rgba(255,255,255,.25);letter-spacing:.1em">ACCESSORIES</span>
+                <span style="font-size:8px;color:rgba(255,255,255,.25);letter-spacing:.1em">LOOKBOOK</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;height:280px">
+              <div style="background:var(--c1);padding:28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+                <div style="position:absolute;top:-30px;right:-30px;width:160px;height:160px;border:1px solid rgba(255,255,255,.06);border-radius:50%"></div>
+                <div>
+                  <div style="font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,244,240,.4)">Featured Piece</div>
+                  <div style="font-family:var(--serif);font-size:28px;color:#fff;line-height:1.1;margin-top:10px;font-weight:300">The<br><em style="color:var(--c8)">Venezia</em><br>Suit</div>
+                  <div style="font-family:var(--serif);font-size:16px;color:rgba(255,255,255,.3);direction:rtl;text-align:right;margin-top:4px">بدلة فينيسيا</div>
+                </div>
+                <div>
+                  <div style="font-family:var(--serif);font-size:22px;color:var(--c8)">AED 3,200</div>
+                  <div style="background:rgba(247,244,240,.12);padding:8px 16px;font-size:8px;letter-spacing:.16em;color:rgba(247,244,240,.65);text-transform:uppercase;display:inline-block;margin-top:10px">Add to Cart · أضف للسلة</div>
+                </div>
+              </div>
+              <div style="background:#111;padding:24px;overflow:hidden">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
+                  <div style="background:#1a1a1a;padding:10px">
+                    <div style="font-size:7px;color:rgba(255,255,255,.25);letter-spacing:.1em;text-transform:uppercase">FABRIC</div>
+                    <div style="font-family:var(--serif);font-size:11px;color:rgba(255,255,255,.7);margin-top:3px">Super 120s Wool</div>
+                  </div>
+                  <div style="background:#1a1a1a;padding:10px">
+                    <div style="font-size:7px;color:rgba(255,255,255,.25);letter-spacing:.1em;text-transform:uppercase">ORIGIN</div>
+                    <div style="font-family:var(--serif);font-size:11px;color:rgba(255,255,255,.7);margin-top:3px">Venice, Italy</div>
+                  </div>
+                </div>
+                <div style="font-size:9px;color:rgba(255,255,255,.3);line-height:1.7">A masterpiece of Italian tailoring. Canvassed construction with hand-stitched lapels and mother-of-pearl buttons.</div>
+                <div style="margin-top:14px">
+                  <div style="font-size:8px;color:rgba(255,255,255,.25);letter-spacing:.08em;margin-bottom:8px;text-transform:uppercase">Select Colour</div>
+                  <div style="display:flex;gap:8px">
+                    <div style="width:18px;height:18px;border-radius:50%;background:#1C1C1E;border:2px solid var(--c8)"></div>
+                    <div style="width:18px;height:18px;border-radius:50%;background:#2d2233"></div>
+                    <div style="width:18px;height:18px;border-radius:50%;background:#3d3028"></div>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+                  <div style="background:var(--c1);padding:8px;text-align:center">
+                    <span style="font-size:8px;letter-spacing:.12em;color:#fff;text-transform:uppercase">Book Fitting</span>
+                  </div>
+                  <div style="border:1px solid rgba(255,255,255,.1);padding:8px;text-align:center">
+                    <span style="font-size:8px;letter-spacing:.12em;color:rgba(255,255,255,.4);text-transform:uppercase">Wishlist</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="height:6px;background:#111;border-radius:0 0 8px 8px;width:78%;margin:0 auto"></div>
+      </div>
+
+      <!-- Mobile -->
+      <div>
+        <div class="label-light" style="margin-bottom:16px">Mobile App Interface</div>
+        <div style="display:flex;gap:20px;justify-content:center">
+          <div class="phone-f">
+            <div class="phone-notch"></div>
+            <div class="phone-s">
+              <div style="background:var(--c1);padding:16px 14px;min-height:260px;display:flex;flex-direction:column">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <svg width="18" height="18" viewBox="0 0 200 200" fill="none"><polygon points="100,52 138,118 62,118" fill="#F7F4F0" opacity=".88"/><polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0" opacity=".5"/><polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0" opacity=".7"/></svg>
+                  <div style="font-size:8px;color:rgba(255,255,255,.3);letter-spacing:.08em">EN · عربي</div>
+                </div>
+                <div style="margin-top:auto;margin-bottom:14px">
+                  <div style="font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35)">New Season</div>
+                  <div style="font-family:var(--serif);font-size:24px;color:#fff;line-height:1.05;margin-top:4px;font-weight:300">Suits for<br><em style="color:var(--c8)">Every</em><br>Occasion</div>
+                  <div style="font-family:var(--serif);font-size:13px;color:rgba(255,255,255,.3);direction:rtl;margin-top:6px">بدل لكل مناسبة</div>
+                  <div style="background:rgba(247,244,240,.12);padding:7px 12px;font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,244,240,.65);display:inline-block;margin-top:12px">Shop Now ←</div>
+                </div>
+                <div style="display:flex;justify-content:center;gap:6px">
+                  <div style="width:18px;height:3px;border-radius:2px;background:var(--c8)"></div>
+                  <div style="width:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.2)"></div>
+                  <div style="width:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.2)"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-f" style="transform:translateY(28px)">
+            <div class="phone-notch"></div>
+            <div class="phone-s">
+              <div style="background:#111;padding:14px;min-height:260px;display:flex;flex-direction:column">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div style="font-family:var(--serif);font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.1em">YQ</div>
+                  <div style="width:18px;height:18px;border-radius:50%;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:8px;color:rgba(255,255,255,.4)">♡</div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px">
+                  <div style="background:var(--c1);height:80px;display:flex;align-items:center;justify-content:center">
+                    <svg width="24" height="24" viewBox="0 0 200 200" fill="none" opacity=".4"><polygon points="100,52 138,118 62,118" fill="#F7F4F0"/><polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0"/><polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0"/></svg>
+                  </div>
+                  <div style="background:#1a1a1a;height:80px;display:flex;align-items:center;justify-content:center">
+                    <svg width="24" height="24" viewBox="0 0 200 200" fill="none" opacity=".35"><polygon points="100,52 138,118 62,118" fill="#F7F4F0"/><polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0"/><polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0"/></svg>
+                  </div>
+                </div>
+                <div style="margin-top:10px">
+                  <div style="font-size:7px;color:rgba(255,255,255,.25);letter-spacing:.1em;text-transform:uppercase">Top Picks</div>
+                  <div style="font-family:var(--serif);font-size:15px;color:#fff;margin-top:3px;font-weight:300">Venezia · Milano</div>
+                  <div style="font-family:var(--serif);font-size:12px;color:rgba(255,255,255,.3);direction:rtl;margin-top:2px">فينيسيا · ميلانو</div>
+                </div>
+                <div style="margin-top:auto;display:flex;justify-content:space-around;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)">
+                  <div style="width:20px;height:3px;border-radius:2px;background:rgba(255,255,255,.15)"></div>
+                  <div style="width:20px;height:3px;border-radius:2px;background:var(--c1)"></div>
+                  <div style="width:20px;height:3px;border-radius:2px;background:rgba(255,255,255,.15)"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 06 MOODBOARDS ════════════════════════════════════ -->
+<section style="background:var(--c6);padding:80px 64px">
+  <div style="max-width:1320px;margin:0 auto">
+    <div class="sec-hdr r">
+      <div class="label">06 — Moodboard Directions</div>
+      <h2>Three Brand Directions</h2>
+      <p>Three strategically distinct creative directions for Yaqoot Boutique — each targeting a different facet of the modern Arab gentleman.</p>
+    </div>
+
+    <div class="grid3 r">
+
+      <!-- DIRECTION 1: The Sovereign -->
+      <div class="mb-card">
+        <div class="mb-hero" style="background:linear-gradient(160deg,#1a0000 0%,#8B0000 60%,#C5A96A 100%)">
+          <svg width="60" height="60" viewBox="0 0 200 200" fill="none" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.25">
+            <polygon points="100,52 138,118 62,118" fill="#F7F4F0"/><polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0"/><polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0"/>
+          </svg>
+          <div style="position:relative;z-index:1">
+            <div style="font-family:var(--serif);font-size:11px;color:rgba(197,169,106,.7);letter-spacing:.14em">Direction 01</div>
+            <div style="font-family:var(--serif);font-size:28px;color:#fff;font-weight:300;margin-top:4px">The Sovereign</div>
+            <div style="font-family:var(--serif);font-size:18px;color:rgba(255,255,255,.4);direction:rtl;margin-top:2px">السيادة والمكانة</div>
+          </div>
+        </div>
+        <div class="mb-body">
+          <div class="mb-tag" style="background:rgba(139,0,0,.08);color:var(--c1)">Heritage Power · السلطة التراثية</div>
+          <div class="mb-title">Dark Crimson<br>Authority</div>
+          <div class="mb-desc">Deep crimson, aged gold, near-black. Photography: moody studio lighting, heavy shadows, marble and brass props. Reference themes: old European palaces, Ottoman court opulence, Venetian tailors, the weight of fine fabric.</div>
+          <div class="mb-chips">
+            <span class="mb-chip">Studio Lighting</span>
+            <span class="mb-chip">Dark Interiors</span>
+            <span class="mb-chip">Marble Props</span>
+            <span class="mb-chip">Heritage</span>
+            <span class="mb-chip">Shadows</span>
+          </div>
+          <div class="mb-palette">
+            <div style="background:#8B0000"></div>
+            <div style="background:#600000"></div>
+            <div style="background:#1C1C1E"></div>
+            <div style="background:#C5A96A"></div>
+            <div style="background:#2d1f10"></div>
+          </div>
+          <div class="mb-audience" style="border-color:var(--c1)">
+            <strong>Strategic Audience:</strong> Established professionals 35–55, board members, senior government officials, luxury buyers in KSA/UAE. Perception: exclusivity and earned status. They buy because the brand reflects their achievements.
+          </div>
+        </div>
+      </div>
+
+      <!-- DIRECTION 2: The Architect -->
+      <div class="mb-card">
+        <div class="mb-hero" style="background:linear-gradient(160deg,#1C1C1E 0%,#2C2C2E 50%,#444 100%)">
+          <div style="position:absolute;inset:0;opacity:.15;background:repeating-linear-gradient(0deg,transparent,transparent 24px,rgba(255,255,255,.1) 24px,rgba(255,255,255,.1) 25px),repeating-linear-gradient(90deg,transparent,transparent 24px,rgba(255,255,255,.1) 24px,rgba(255,255,255,.1) 25px)"></div>
+          <svg width="60" height="60" viewBox="0 0 200 200" fill="none" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.2">
+            <polygon points="100,52 138,118 62,118" fill="#F7F4F0"/><polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0"/><polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0"/>
+          </svg>
+          <div style="position:relative;z-index:1">
+            <div style="font-family:var(--serif);font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.14em">Direction 02</div>
+            <div style="font-family:var(--serif);font-size:28px;color:#fff;font-weight:300;margin-top:4px">The Architect</div>
+            <div style="font-family:var(--serif);font-size:18px;color:rgba(255,255,255,.3);direction:rtl;margin-top:2px">المعماري الحديث</div>
+          </div>
+        </div>
+        <div class="mb-body">
+          <div class="mb-tag" style="background:rgba(44,44,46,.08);color:var(--c4)">Structural Minimalism · التجريد البنائي</div>
+          <div class="mb-title">Geometric<br>Precision</div>
+          <div class="mb-desc">Monochrome palette punctuated by crimson accents. Photography: architectural settings, raw concrete, glass towers, sharp lines, natural daylight through clean windows. Reference: Bauhaus discipline meets GCC skyline ambition.</div>
+          <div class="mb-chips">
+            <span class="mb-chip">Architecture</span>
+            <span class="mb-chip">Clean Lines</span>
+            <span class="mb-chip">Natural Light</span>
+            <span class="mb-chip">Geometric</span>
+            <span class="mb-chip">Urban</span>
+          </div>
+          <div class="mb-palette">
+            <div style="background:#1C1C1E"></div>
+            <div style="background:#2C2C2E"></div>
+            <div style="background:#8B0000"></div>
+            <div style="background:#999"></div>
+            <div style="background:#F7F4F0"></div>
+          </div>
+          <div class="mb-audience" style="border-color:#2C2C2E">
+            <strong>Strategic Audience:</strong> Tech entrepreneurs, architects, creative directors, 28–45. Dubai/Riyadh residents with international exposure. Perception: sophistication through restraint. They value precision and distrust the obvious. The logo's geometry speaks directly to their mindset.
+          </div>
+        </div>
+      </div>
+
+      <!-- DIRECTION 3: The Modern Arab -->
+      <div class="mb-card">
+        <div class="mb-hero" style="background:linear-gradient(160deg,#3d1a00 0%,#8B0000 40%,#C5A96A 80%,#f0d080 100%)">
+          <div style="position:absolute;inset:0;opacity:.1;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.4) 0%,transparent 60%)"></div>
+          <svg width="60" height="60" viewBox="0 0 200 200" fill="none" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.2">
+            <polygon points="100,52 138,118 62,118" fill="#F7F4F0"/><polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0"/><polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0"/>
+          </svg>
+          <div style="position:relative;z-index:1">
+            <div style="font-family:var(--serif);font-size:11px;color:rgba(255,215,100,.7);letter-spacing:.14em">Direction 03</div>
+            <div style="font-family:var(--serif);font-size:28px;color:#fff;font-weight:300;margin-top:4px">The Modern Arab</div>
+            <div style="font-family:var(--serif);font-size:18px;color:rgba(255,255,255,.5);direction:rtl;margin-top:2px">العربي المعاصر</div>
+          </div>
+        </div>
+        <div class="mb-body">
+          <div class="mb-tag" style="background:rgba(197,169,106,.12);color:#8a6820">Desert Gold Luxury · ذهب الصحراء</div>
+          <div class="mb-title">Warm Gold<br>Heritage</div>
+          <div class="mb-desc">Crimson and warm gold against desert sand tones. Photography: golden hour light, desert dunes, majlis interiors, mashrabiya shadows, GCC cityscapes at dusk. Fuses Arab identity with global luxury codes.</div>
+          <div class="mb-chips">
+            <span class="mb-chip">Golden Hour</span>
+            <span class="mb-chip">Desert Light</span>
+            <span class="mb-chip">Arab Heritage</span>
+            <span class="mb-chip">GCC Skyline</span>
+            <span class="mb-chip">Warm Tones</span>
+          </div>
+          <div class="mb-palette">
+            <div style="background:#C5A96A"></div>
+            <div style="background:#8B0000"></div>
+            <div style="background:#d4a55a"></div>
+            <div style="background:#3d2a10"></div>
+            <div style="background:#F7F4F0"></div>
+          </div>
+          <div class="mb-audience" style="border-color:var(--c8)">
+            <strong>Strategic Audience:</strong> Proud Arab professionals 25–45 seeking a brand that reflects their identity without compromising global standards. Occasions-driven buyers: weddings, Eid, graduations, corporate events. High conversion on bilingual-first campaigns.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 07 BRAND VALUES ══════════════════════════════════ -->
+<section style="background:var(--c1);padding:80px 64px">
+  <div style="max-width:1320px;margin:0 auto">
+    <div class="sec-hdr r">
+      <div class="label-light">07 — Brand Values</div>
+      <h2 style="color:#fff">What Yaqoot Stands For</h2>
+    </div>
+    <div class="val-grid r">
+      <div class="val-item">
+        <div class="val-n">01</div>
+        <div class="val-t">Precision</div>
+        <div class="val-t-ar">الدقة</div>
+        <div class="val-d">Every seam, every angle, every decision — made with intention. Precision is not effort; it is identity.</div>
+      </div>
+      <div class="val-item">
+        <div class="val-n">02</div>
+        <div class="val-t">Confidence</div>
+        <div class="val-t-ar">الثقة</div>
+        <div class="val-d">The right suit doesn't change how you look. It changes how you carry yourself into every room.</div>
+      </div>
+      <div class="val-item">
+        <div class="val-n">03</div>
+        <div class="val-t">Heritage</div>
+        <div class="val-t-ar">الموروث</div>
+        <div class="val-d">Rooted in the tradition of Arab excellence, tailored for the ambitions of a modern generation.</div>
+      </div>
+      <div class="val-item" style="border-right:none">
+        <div class="val-n">04</div>
+        <div class="val-t">Excellence</div>
+        <div class="val-t-ar">التميّز</div>
+        <div class="val-d">No compromise on material, craft, or service. Excellence is the only standard Yaqoot recognises.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CLOSING ══════════════════════════════════════════ -->
+<section style="background:var(--c4);min-height:50vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 64px">
+  <div style="max-width:600px">
+    <svg width="80" height="80" viewBox="0 0 200 200" fill="none" style="margin:0 auto 36px">
+      <polygon points="100,52 138,118 62,118" fill="#F7F4F0" opacity=".7"/>
+      <polygon points="48,82 70,110 48,140 26,112" fill="#F7F4F0" opacity=".4"/>
+      <polygon points="124,90 152,90 164,148 136,148" fill="#F7F4F0" opacity=".55"/>
+    </svg>
+    <div style="font-family:var(--serif);font-size:48px;color:#fff;font-weight:300;line-height:1.05">Yaqoot <em style="color:var(--c8)">Boutique</em></div>
+    <div style="font-family:var(--serif);font-size:26px;color:rgba(255,255,255,.35);direction:rtl;margin-top:10px">ياقوت بوتيك</div>
+    <div style="width:48px;height:1px;background:var(--c1);margin:28px auto"></div>
+    <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.25)">Brand Identity System · 2025 · Confidential</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.15);margin-top:16px;letter-spacing:.06em">yaqootboutique.com · دبي، الإمارات العربية المتحدة</div>
+  </div>
+</section>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.06 });
+document.querySelectorAll('.r').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
